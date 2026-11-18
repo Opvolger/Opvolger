@@ -71,6 +71,18 @@ Then we let the kernel print everything on the serial console and played movies 
 
 Another power supply. 96 minutes of movies (H.264, HEVC and 10-bit), no reset. It was my power supply!
 
+## Download and flash
+
+Don't want to build it yourself? There is a (test) release with an image you can flash right away: [LibreELEC 13.0-devel for StarFive VisionFive 2 / 2 Lite](https://github.com/Opvolger/LibreELEC.tv/releases/tag/jh7110-20261118).
+
+Download the `.img.gz` and write it to a microSD card (or NVMe drive). Check the device name first (with `lsblk`), on my machine it was `/dev/sda`!
+
+```bash
+zcat LibreELEC-JH7110.riscv64-13.0-devel-20261118202807-b2c649c-visionfive2.img.gz | sudo dd of=/dev/sda bs=4M conv=fsync status=progress
+```
+
+Put the card in the board and power it on. It works with the U-Boot that is already in the SPI flash. On a VisionFive 2 you can also set the DIP switches to SD card boot mode.
+
 ## Pull request
 
 All the technical stuff (the commits, the boot layout, what is tested and what not) is in the pull request to LibreELEC: [StarFive JH7110 (VisionFive 2 / VisionFive 2 Lite): add project](https://github.com/LibreELEC/LibreELEC.tv/pull/12044).
