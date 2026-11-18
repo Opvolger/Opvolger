@@ -16,6 +16,28 @@ setenv bootargs 'root=/dev/mmcblk0p1 rw swiotlb=131072 console=tty0 console=ttyS
 booti $kernel_addr_r - $fdt_addr_r
 ```
 
+mmcblk0p1
+mmcblk0p2
+mmcblk0p3
+mmcblk0p4
+mmcblk0p5
+mmcblk0p6
+mmcblk0p7
+
+
+```bash
+usb start
+fdt_addr_r=0x31000000
+ramdisk_addr_r=0x21000000
+load usb 0:1 ${kernel_addr_r} /bas/Image.gz
+load usb 0:1 ${fdt_addr_r} /bas/k1-milkv-jupiter.dtb
+load mmc 0:5 ${ramdisk_addr_r} /new3_initrd.gz
+setenv bootargs 'root=/dev/mmcblk0p6 console=tty0 console=ttyS0,115200 earlycon rootwait selinux=0'
+setenv bootargs 'console=tty0 console=ttyS0,115200 earlycon rootwait selinux=0'
+booti $kernel_addr_r - $fdt_addr_r
+booti $kernel_addr_r $ramdisk_addr_r:$filesize $fdt_addr_r
+```
+
 
 ```bash
 fdt_addr_r=0x31000000
